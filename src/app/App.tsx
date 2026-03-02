@@ -19,7 +19,7 @@ import { CarAnalogy } from "./components/CarAnalogy";
 import { EnergySection } from "./components/EnergySection";
 import { FlowSimulation } from "./components/FlowSimulation";
 import { ImageWithFallback } from "./components/figma/ImageWithFallback";
-import img75Prozenteffizienter from "figma:asset/05ed0f22abf0602719d8b631033d8302f09abecf.png";
+import img75Prozenteffizienter from "../assets/05ed0f22abf0602719d8b631033d8302f09abecf.png";
 
 export default function App() {
   const containerRef = useRef<HTMLDivElement>(null);
