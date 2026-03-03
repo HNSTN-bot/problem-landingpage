@@ -48,14 +48,28 @@ export default function App() {
       <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border">
         <div className="h-20 flex items-center justify-between pl-0 pr-4 md:pr-8">
           <div className="flex items-center">
-            <img src="https://lab-anlagenbau.de/wp-content/uploads/2022/11/logo.png" alt="LAB Logo" className="h-16 md:h-20" />
+            <a href="https://www.lab-anlagenbau.de" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3">
+              <img src="https://lab-anlagenbau.de/wp-content/uploads/2022/11/logo.png" alt="LAB Logo" className="h-16 md:h-20 ml-[20vw]" />
+              <span className="text-sm md:text-base text-foreground whitespace-nowrap" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>LAB Lüftungs- &amp; Anlagenbau GmbH</span>
+            </a>
           </div>
-          <a
-            href="#kontakt"
-            className="px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm hover:bg-primary/90 transition-colors"
-          >
-            Kontakt aufnehmen
-          </a>
+          <div className="flex items-center gap-3">
+            <a
+              href="https://www.lab-anlagenbau.de"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 py-2 border border-border rounded-lg text-sm text-muted-foreground hover:text-foreground hover:border-primary/30 transition-colors"
+            >
+              Startseite
+            </a>
+            <a
+              href="#kontakt"
+              onClick={(e) => { e.preventDefault(); document.getElementById('kontakt')?.scrollIntoView({ behavior: 'smooth' }); }}
+              className="px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm hover:bg-primary/90 transition-colors"
+            >
+              Kontakt aufnehmen
+            </a>
+          </div>
         </div>
       </nav>
 
@@ -111,6 +125,7 @@ export default function App() {
           >
             <a
               href="#vergleich"
+              onClick={(e) => { e.preventDefault(); document.getElementById('vergleich')?.scrollIntoView({ behavior: 'smooth' }); }}
               className="group px-6 py-3 bg-primary text-primary-foreground rounded-xl text-sm flex items-center gap-2 hover:bg-primary/90 transition-all"
             >
               Das Problem verstehen
@@ -118,6 +133,7 @@ export default function App() {
             </a>
             <a
               href="#loesung"
+              onClick={(e) => { e.preventDefault(); document.getElementById('loesung')?.scrollIntoView({ behavior: 'smooth' }); }}
               className="px-6 py-3 border border-border rounded-xl text-sm text-muted-foreground hover:text-foreground hover:border-primary/30 transition-all"
             >
               Zur Lösung
@@ -276,7 +292,7 @@ export default function App() {
           </motion.div>
 
           {/* Tab switcher */}
-          <div className="flex justify-center mb-12">
+          <div className="flex flex-col items-center mb-12">
             <div className="relative inline-flex bg-secondary/80 rounded-2xl p-1.5 border border-border shadow-lg shadow-primary/5 backdrop-blur-sm">
               {/* Animated background pill */}
               <motion.div
@@ -311,6 +327,7 @@ export default function App() {
                 Fortluft
               </button>
             </div>
+            <p className="text-xs text-muted-foreground mt-3">Zwischen Außenluft und Fortluft umschalten</p>
           </div>
 
           {/* Animated tower comparison */}
@@ -571,11 +588,11 @@ export default function App() {
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
               <a
-                href="mailto:info@lab-gmbh.de"
+                href="mailto:anfragen@lab-anlagenbau.de"
                 className="group flex items-center gap-3 px-6 py-4 bg-primary text-primary-foreground rounded-xl hover:bg-primary/90 transition-all w-full sm:w-auto justify-center"
               >
                 <Mail className="w-5 h-5" />
-                <span>info@lab-gmbh.de</span>
+                <span>anfragen@lab-anlagenbau.de</span>
               </a>
               <a
                 href="tel:+49496391600"
