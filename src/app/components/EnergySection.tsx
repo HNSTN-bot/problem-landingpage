@@ -216,7 +216,7 @@ export function EnergySection() {
             geringerer Energieverbrauch
           </p>
           <p className="text-sm text-muted-foreground mt-1">
-            im direkten Vergleich mit konventioneller Technik
+            im direkten Vergleich mit konventioneller Technik aller Hersteller
           </p>
         </motion.div>
       </div>

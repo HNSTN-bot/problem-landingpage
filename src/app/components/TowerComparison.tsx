@@ -95,7 +95,7 @@ function ConventionalTower({ mode }: { mode: "supply" | "exhaust" }) {
 
         {/* Label */}
         <text x="100" y="296" textAnchor="middle" fill="#999" fontSize="8" fontFamily="sans-serif">
-          KONVENTIONELL
+          KONVENTIONELL (ALLE HERSTELLER)
         </text>
       </svg>
 

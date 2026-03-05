@@ -19,11 +19,25 @@ import { CarAnalogy } from "./components/CarAnalogy";
 import { EnergySection } from "./components/EnergySection";
 import { FlowSimulation } from "./components/FlowSimulation";
 import { ImageWithFallback } from "./components/figma/ImageWithFallback";
-import img75Prozenteffizienter from "../assets/05ed0f22abf0602719d8b631033d8302f09abecf.png";
+import { EmailTeaser } from "./components/EmailTeaser";
+import { PopupGraphic } from "./components/PopupGraphic";
+import { WordPressTicker } from "./components/WordPressTicker";
+import { WordPressButton } from "./components/WordPressButton";
+import { EmailA4 } from "./components/EmailA4";
+import img75Prozenteffizienter from "figma:asset/05ed0f22abf0602719d8b631033d8302f09abecf.png";
 
 export default function App() {
   const containerRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
+  const [showEmail, setShowEmail] = useState(false);
+  const [showPopupGraphic, setShowPopupGraphic] = useState(false);
+  const [showTicker, setShowTicker] = useState(false);
+  const [showButton, setShowButton] = useState(false);
+  const [showA4, setShowA4] = useState(false);
+
+  // Admin-Tools nur sichtbar mit ?admin in der URL
+  const isAdmin = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("admin");
+
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
@@ -37,10 +51,44 @@ export default function App() {
     target: vergleichRef,
     offset: ["start end", "end start"],
   });
-  // Videos: slide in from sides + fade in, then slide out + fade out
   const videoOpacity = useTransform(vergleichProgress, [0, 0.15, 0.85, 1], [0, 1, 1, 0]);
   const leftX = useTransform(vergleichProgress, [0, 0.15, 0.85, 1], ["-100%", "5%", "5%", "-100%"]);
   const rightX = useTransform(vergleichProgress, [0, 0.15, 0.85, 1], ["100%", "-5%", "-5%", "100%"]);
+
+  if (showPopupGraphic) {
+    return (
+      <div className="relative">
+        <div className="sticky top-0 z-50 bg-white border-b border-[#e4e4e7] shadow-sm">
+          <div className="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
+            <button
+              onClick={() => setShowPopupGraphic(false)}
+              className="flex items-center gap-2 text-sm text-[#71717a] hover:text-[#2d2d2d] transition-colors"
+            >
+              ← Zurück zur Landingpage
+            </button>
+            <span className="text-xs text-[#a1a1aa]">Rechtsklick → „Bild speichern unter" oder Screenshot (⌘+Shift+4)</span>
+          </div>
+        </div>
+        <PopupGraphic />
+      </div>
+    );
+  }
+
+  if (showEmail) {
+    return <EmailTeaser onBack={() => setShowEmail(false)} />;
+  }
+
+  if (showTicker) {
+    return <WordPressTicker onBack={() => setShowTicker(false)} />;
+  }
+
+  if (showButton) {
+    return <WordPressButton onBack={() => setShowButton(false)} />;
+  }
+
+  if (showA4) {
+    return <EmailA4 onBack={() => setShowA4(false)} />;
+  }
 
   return (
     <div ref={containerRef} className="relative min-h-screen bg-background text-foreground overflow-x-hidden" style={{ fontFamily: "'Inter', sans-serif" }}>
@@ -113,8 +161,8 @@ export default function App() {
             transition={{ duration: 0.7, delay: 0.5 }}
             className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10"
           >
-            Die VDI-Formel für Lüftungstürme ignoriert die reale Baugeometrie.
-            Das Ergebnis: <span className="text-foreground">Zu hoher Druck, zu viel Lärm, zu viel Energieverbrauch.</span> Und niemand prüft es nach.
+            Die VDI-Formel für Lüftungstürme aller Hersteller ignoriert die reale Baugeometrie.
+            Das Ergebnis: <span className="text-foreground">Zu hoher Druck, zu viel Lärm, zu viel Energieverbrauch.</span> Und kein Hersteller prüft es nach.
           </motion.p>
 
           <motion.div
@@ -173,7 +221,7 @@ export default function App() {
             <p className="text-white/60 max-w-2xl mx-auto">
               Planer berechnen Lüftungstürme nach VDI-Richtlinien. Diese Formeln gehen von einer
               <span className="text-white"> gleichmäßigen Strömungsverteilung</span> aus.
-              In der Praxis verteilt sich die Luft jedoch ungleichmäßig über die Lamellen &ndash;
+              In der Praxis verteilt sich die Luft jedoch bei <span className="text-white">allen konventionellen Lüftungstürmen – herstellerunabhängig</span> – ungleichmäßig über die Lamellen &ndash;
               mit gravierenden Folgen.
             </p>
           </motion.div>
@@ -196,7 +244,7 @@ export default function App() {
               {
                 icon: <XCircle className="w-5 h-5" />,
                 title: "Keine Nachprüfung",
-                desc: "Konventionelle Hersteller bauen nach Planung – ohne die tatsächliche Strömungsverteilung zu verifizieren.",
+                desc: "Kein konventioneller Hersteller – egal welcher Marke – prüft die tatsächliche Strömungsverteilung vor der Auslieferung.",
                 color: "#e30613",
               },
             ].map((item, i) => (
@@ -286,7 +334,7 @@ export default function App() {
               Konventionell vs. <span className="text-[#4caf50]">Air Revolution</span>
             </h2>
             <p className="text-muted-foreground max-w-xl mx-auto">
-              Vergleichen Sie die Strömungsverteilung in Echtzeit.
+              Konventionelle Lüftungstürme aller Hersteller im Vergleich mit der Air Revolution Technologie.
               Wählen Sie zwischen Außenluft- und Fortluft-Betrieb.
             </p>
           </motion.div>
@@ -352,7 +400,7 @@ export default function App() {
               <thead>
                 <tr className="bg-secondary">
                   <th className="text-left p-4 text-muted-foreground">Kriterium</th>
-                  <th className="text-center p-4 text-[#e30613]">Konventionell</th>
+                  <th className="text-center p-4 text-[#e30613]">Konventionell (alle Hersteller)</th>
                   <th className="text-center p-4 text-[#4caf50]">Air Revolution</th>
                 </tr>
               </thead>
@@ -634,6 +682,40 @@ export default function App() {
             &copy; {new Date().getFullYear()} LAB GmbH. Alle Rechte vorbehalten.
           </div>
           <div className="flex items-center gap-4 text-xs">
+            {isAdmin && (
+              <>
+                <button
+                  onClick={() => setShowEmail(true)}
+                  className="text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  E-Mail Vorlage
+                </button>
+                <button
+                  onClick={() => setShowPopupGraphic(true)}
+                  className="text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Popup Grafik
+                </button>
+                <button
+                  onClick={() => setShowTicker(true)}
+                  className="text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  WP Ticker
+                </button>
+                <button
+                  onClick={() => setShowButton(true)}
+                  className="text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  WP Button
+                </button>
+                <button
+                  onClick={() => setShowA4(true)}
+                  className="text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  DIN A4 Flyer
+                </button>
+              </>
+            )}
             <a href="https://lab-anlagenbau.de/impressum/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
               Impressum
             </a>

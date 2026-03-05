@@ -1,4 +1,4 @@
-import img75Prozenteffizientericon1 from "../assets/05ed0f22abf0602719d8b631033d8302f09abecf.png";
+import img75Prozenteffizientericon1 from "figma:asset/05ed0f22abf0602719d8b631033d8302f09abecf.png";
 
 export default function Frame() {
   return (
