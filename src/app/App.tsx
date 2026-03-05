@@ -24,7 +24,7 @@ import { PopupGraphic } from "./components/PopupGraphic";
 import { WordPressTicker } from "./components/WordPressTicker";
 import { WordPressButton } from "./components/WordPressButton";
 import { EmailA4 } from "./components/EmailA4";
-import img75Prozenteffizienter from "figma:asset/05ed0f22abf0602719d8b631033d8302f09abecf.png";
+import img75Prozenteffizienter from "@/assets/05ed0f22abf0602719d8b631033d8302f09abecf.png";
 
 export default function App() {
   const containerRef = useRef<HTMLDivElement>(null);
